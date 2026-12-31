@@ -36,9 +36,10 @@
     active=true;
     window.dataLayer=window.dataLayer||[];
     function tag(){window.dataLayer.push(arguments)}
-    tag('js',new Date());
-    tag('config',id,{cookie_prefix:'journal',cookie_path:'/pereosmyslenie/',cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false});
-    const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
+    // GTM configures the GA4 destination. Set privacy options before it starts.
+    tag('set',{cookie_prefix:'journal',cookie_path:'/pereosmyslenie/',cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false});
+    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id=GTM-MKGSGFK9';document.head.append(script);
     const event=(name,fields={})=>tag('event',name,fields);
     let last='',chapter='',timer;
     function route(){
