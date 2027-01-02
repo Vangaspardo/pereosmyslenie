@@ -6,12 +6,12 @@
   const key='journal.analytics.v1', path=location.pathname;
   const read=()=>{ try{return localStorage.getItem(key)}catch{return 'no'} };
   const style=document.createElement('style');
-  style.textContent='.jga{position:fixed;z-index:99998;bottom:8px;left:8px;max-width:min(420px,calc(100vw - 20px));padding:14px;background:#102339;color:#fff;box-sizing:border-box;border:1px solid #d7b977;border-radius:12px;font:15px/1.45 system-ui;text-align:left}.jga button{background:#fff;color:#102339;border:0;border-radius:6px;font:inherit;padding:7px;margin:6px 5px 0 0;cursor:pointer}.jga a{color:#ffdf98}.jga[hidden]{display:none}.jga-toggle{display:block;margin:14px auto;padding:6px 12px;font:13px system-ui;color:#17324d;background:#fff;border:1px solid #8899aa;border-radius:6px;cursor:pointer}@media print{.jga,.jga-toggle{display:none}}';
+  style.textContent='.jga{position:fixed;z-index:99998;bottom:8px;left:8px;max-width:min(420px,calc(100vw - 20px));padding:14px;background:#102339;color:#fff;box-sizing:border-box;border:1px solid #d7b977;border-radius:12px;font:15px/1.45 system-ui;text-align:left}.jga button{background:#fff;color:#102339;border:0;border-radius:6px;font:inherit;padding:7px;margin:6px 5px 0 0;cursor:pointer}.jga a{color:#ffdf98}.jga[hidden]{display:none}.jga-toggle{display:block;margin:14px auto;padding:6px 12px;font:13px system-ui;color:#17324d;background:#fff;border:1px solid #8899aa;border-radius:6px;cursor:pointer}@media(max-width:540px){.jga{padding:9px;font:14px/1.28 system-ui;max-height:45vh;overflow:auto}.jga button{min-height:44px;min-width:42%}}@media print{.jga,.jga-toggle{display:none}}';
   document.head.append(style);
   const panel=document.createElement('aside'),toggle=document.createElement('button');
   toggle.className='jga-toggle';toggle.textContent='Аналитика · Վերլուծություն';
   panel.className='jga';
-  panel.innerHTML='Разрешить Google Analytics использовать cookies для статистики чтения? Выбор можно изменить внизу страницы.<br>Թույլատրո՞ւմ եք Google Analytics-ին օգտագործել քուքիներ՝ ընթերցումների վիճակագրության համար։ Ընտրությունը կարող եք փոխել էջի ներքևում։<br><a target="_blank" rel="noopener noreferrer" href="https://policies.google.com/technologies/partner-sites">Подробнее · Մանրամասն</a><br><button>Да · Այո</button><button>Нет · Ոչ</button>';
+  panel.innerHTML='Google Analytics · Разрешить cookies для статистики чтения? Выбор можно изменить внизу.<br>Թույլատրե՞լ քուքիներ ընթերցման վիճակագրության համար։ Ընտրությունը փոխեք ներքևում։<br><a target="_blank" rel="noopener noreferrer" href="/pereosmyslenie/privacy.html">Подробнее · Մանրամասն</a><br><button>Да · Այո</button><button>Нет · Ոչ</button>';
   document.body.append(toggle,panel);panel.hidden=!!read();
   toggle.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};
   let active=false;
